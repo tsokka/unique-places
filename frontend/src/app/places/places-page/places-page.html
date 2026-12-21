@@ -1,0 +1,66 @@
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">Места, которые стоит увидеть хотя бы раз в жизни</h1>
+    <div class="hero__divider">
+      <img src="images/icons/star.svg" alt="" width="24" height="24">
+    </div>
+    <p class="hero__subtitle">
+      Необычные рестораны, отели, развлечения<br>
+      и другие уникальные места со всего мира
+    </p>
+    <img class="hero__stamp" src="images/stamp.webp" alt="" width="168" height="78">
+  </div>
+</section>
+
+<section class="places">
+  <div class="container">
+    <div class="places__tabs" role="group" aria-label="Категории мест">
+      <button
+        class="places__tab"
+        type="button"
+        [class.places__tab_active]="selectedCategory() === null"
+        [attr.aria-pressed]="selectedCategory() === null"
+        (click)="selectCategory(null)"
+      >
+        Все
+      </button>
+      @for (category of categories; track category) {
+        <button
+          class="places__tab"
+          type="button"
+          [class.places__tab_active]="selectedCategory() === category"
+          [attr.aria-pressed]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category | placeCategory: true }}
+        </button>
+      }
+    </div>
+    <div class="places__list">
+      @for (place of filteredPlaces(); track place.id) {
+        <app-place-card
+          [place]="place"
+          [priority]="$index < 4"
+          (toggle)="openPlace($event)"
+          (favoriteToggled)="toggleFavorite($event)"
+        />
+      } @empty {
+        <div class="places__empty">
+          <img
+            class="places__empty-image"
+            src="images/empty-state.webp"
+            alt=""
+            width="544"
+            height="440"
+          >
+          <h2 class="places__empty-title">Ничего не найдено</h2>
+          <p class="places__empty-description">В этой категории пока нет уникальных мест</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+@if (selectedPlace(); as place) {
+  <app-place-details [place]="place" (close)="closePlace()" (favoriteToggled)="toggleFavorite($event)"/>
+}

@@ -1,0 +1,103 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.header {
+  height: 80px;
+  border-bottom: 1px solid var(--color-header-border);
+  background-color: var(--color-header);
+
+  &__container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+
+  &__logo {
+    display: block;
+  }
+
+  &__favorites {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+  }
+
+  &__favorites-icon {
+    display: block;
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-gray);
+    mask: url("/images/icons/favorites.svg") center / 28px 24.144px no-repeat;
+    transition: background-color 0.2s;
+  }
+
+  &__favorites-count {
+    position: absolute;
+    top: 12px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--color-gray);
+    color: var(--color-white);
+    font-size: 10px;
+    font-weight: 300;
+    line-height: 1.2;
+    transition: background-color 0.2s;
+  }
+
+  &__favorites:hover &__favorites-icon,
+  &__favorites:hover &__favorites-count {
+    background-color: var(--color-light-brown);
+  }
+}
+
+.footer {
+  background-color: var(--color-light-beige);
+  flex: 0 0 auto;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  &__about {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 25px;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    border-bottom: 1px solid currentColor;
+    font-size: 16px;
+    color: var(--color-light-brown);
+    transition: color 0.2s;
+
+    &:hover {
+      color: var(--color-brown);
+    }
+  }
+}
