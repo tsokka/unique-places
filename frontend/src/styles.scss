@@ -29,6 +29,13 @@
   --color-white: #ffffff;
   --color-fade: #fffdfe;
   --color-tab-active: #e8d8b8;
+  --color-error: #f70c1b;
+  --color-error-bg: #fff3f4;
+  --color-input-hover: #818181;
+  --color-placeholder-hover: #8d8d8d;
+  --color-disabled: #eeeeee;
+  --color-button-disabled: #dbd5ce;
+  --color-button-progress: #bca485;
 }
 
 *,
@@ -84,7 +91,6 @@ body:has(app-place-details) {
   background-color: var(--color-gray);
   color: var(--color-white);
   font-size: 14px;
-  line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
 

@@ -1,1 +1,76 @@
-<p>login-page works!</p>
+<div class="login">
+  <div class="login__content">
+    <div class="login__header">
+      <h1 class="login__title">Войти в unique.places</h1>
+      <div class="login__divider">
+        <img src="images/icons/star.svg" alt="" width="24" height="24">
+      </div>
+      <p class="login__description">Откройте доступ к уникальным местам со всего мира</p>
+    </div>
+
+    <form class="login__form" [formRoot]="_loginForm">
+      <fieldset class="login__fields" [disabled]="_loginForm().submitting()">
+        <div class="login__field">
+          <label class="login__label" for="email">Введите Email</label>
+          <input class="login__input" id="email" type="email" autocomplete="email" placeholder="Введите email"
+                 [formField]="_loginForm.email"
+                 [class.login__input_invalid]="(_loginForm.email().invalid() && _loginForm.email().touched()) || _loginForm().errors().length > 0">
+
+          @if (_loginForm.email().invalid() && _loginForm.email().touched()) {
+            <div class="login__error">
+              @for (error of _loginForm.email().errors(); track error.kind) {
+                <span>{{ error.message }}</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="login__field">
+          <label class="login__label" for="password">Введите пароль</label>
+          <div class="login__password">
+            <input class="login__input" id="password" [type]="_passwordVisible() ? 'text' : 'password'"
+                   autocomplete="current-password" placeholder="Введите пароль" [formField]="_loginForm.password"
+                   [class.login__input_invalid]="(_loginForm.password().invalid() && _loginForm.password().touched()) || _loginForm().errors().length > 0">
+
+            <button class="login__password-toggle" type="button"
+                    [attr.aria-label]="_passwordVisible() ? 'Скрыть пароль' : 'Показать пароль'"
+                    (click)="_passwordVisible.set(!_passwordVisible())" [disabled]="_loginForm().submitting()">
+              <span class="login__password-icon" [class.login__password-icon_visible]="_passwordVisible()"
+                    aria-hidden="true"></span>
+            </button>
+          </div>
+
+          @if (_loginForm.password().invalid() && _loginForm.password().touched()) {
+            <div class="login__error">
+              @for (error of _loginForm.password().errors(); track error.kind) {
+                <span>{{ error.message }}</span>
+              }
+            </div>
+          }
+        </div>
+
+        @if (_loginForm().errors().length > 0) {
+          <div class="login__error login__error_common">
+            @for (error of _loginForm().errors(); track error.kind) {
+              <span>{{ error.message }}</span>
+            }
+          </div>
+        } @else if (_submissionError()) {
+          <div class="login__error login__error_common">
+            {{ _submissionError() }}
+          </div>
+        }
+
+        <button class="login__button" type="submit" [disabled]="_loginForm().invalid() || _loginForm().submitting()"
+                [class.login__button_submitting]="_loginForm().submitting()">
+          @if (_loginForm().submitting()) {
+            <img class="login__progress" src="images/icons/progress.svg" alt="" width="32" height="32">
+          }
+          Войти
+        </button>
+      </fieldset>
+    </form>
+  </div>
+
+  <div class="login__visual"></div>
+</div>
