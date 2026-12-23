@@ -100,6 +100,37 @@ main {
   &__favorites:hover &__favorites-count {
     background-color: var(--color-light-brown);
   }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-left: auto;
+  }
+
+  &__logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: var(--color-gray);
+    transition: color 0.2s;
+
+    &:hover:not(:disabled) {
+      color: var(--color-light-brown);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__logout-icon {
+    width: 32px;
+    height: 32px;
+    background-color: currentColor;
+    mask: url("/images/icons/exit.svg") center / contain no-repeat;
+  }
 }
 
 .footer {

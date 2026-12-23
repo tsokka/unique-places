@@ -9,6 +9,13 @@
         <a routerLink="/places" routerLinkActive="header__link_active" class="header__link">Места</a>
         <a routerLink="/favorites" routerLinkActive="header__link_active" class="header__link">Избранное</a>
       </nav>
+
+      <div class="header__actions">
+        <button class="header__logout" type="button" [disabled]="_isLoggingOut()" (click)="_logout()">
+          <span class="header__logout-icon" aria-hidden="true"></span>
+          Выйти
+        </button>
+      </div>
     </div>
   </header>
 }

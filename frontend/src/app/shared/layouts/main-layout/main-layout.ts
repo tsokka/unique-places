@@ -1,5 +1,6 @@
-import {Component, inject} from '@angular/core';
-import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {Component, inject, signal, WritableSignal} from '@angular/core';
+import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {catchError, firstValueFrom, Observable, of} from 'rxjs';
 import {AuthStore} from '../../../auth/stores/auth-store';
 
 @Component({
@@ -9,5 +10,18 @@ import {AuthStore} from '../../../auth/stores/auth-store';
   styleUrl: './main-layout.scss',
 })
 export class MainLayout {
+  private readonly _router: Router = inject(Router);
+  protected readonly _isLoggingOut: WritableSignal<boolean> = signal(false);
   protected readonly _authStore: AuthStore = inject(AuthStore);
+
+  protected async _logout(): Promise<void> {
+    this._isLoggingOut.set(true);
+
+    try {
+      await firstValueFrom(this._authStore.logout().pipe(catchError((): Observable<void> => of(undefined))));
+      await this._router.navigateByUrl('/login', {replaceUrl: true});
+    } finally {
+      this._isLoggingOut.set(false);
+    }
+  }
 }
