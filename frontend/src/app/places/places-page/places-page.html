@@ -1,18 +1,13 @@
 <section class="hero">
   <div class="container">
-    <h1 class="hero__title">Места, которые стоит увидеть хотя бы раз в жизни</h1>
+    <h1 class="hero__title">Места</h1>
     <div class="hero__divider">
       <img src="images/icons/star.svg" alt="" width="24" height="24">
     </div>
-    <p class="hero__subtitle">
-      Необычные рестораны, отели, развлечения<br>
-      и другие уникальные места со всего мира
-    </p>
-    <img class="hero__stamp" src="images/stamp.webp" alt="" width="168" height="78">
   </div>
 </section>
 
-<section class="places">
+<section class="places" [class.places_state]="_isLoading() || _hasError() || !filteredPlaces().length">
   <div class="container">
     <div class="places__tabs" role="group" aria-label="Категории мест">
       <button
@@ -36,26 +31,60 @@
         </button>
       }
     </div>
-    <div class="places__list">
-      @for (place of filteredPlaces(); track place.id) {
-        <app-place-card
-          [place]="place"
-          [priority]="$index < 4"
-          (toggle)="openPlace($event)"
-          (favoriteToggled)="toggleFavorite($event)"
+    <div class="places__list" [attr.aria-busy]="_isLoading()">
+      @if (_isLoading()) {
+        @if (_hasLoaded()) {
+          @for (skeleton of _skeletons; track skeleton) {
+            <app-place-skeleton/>
+          }
+        } @else {
+          <app-place-state
+            imageSrc="images/loading.webp"
+            [imageWidth]="630"
+            [imageHeight]="420"
+            title="Загружаем места..."
+            description="Это займет всего несколько секунд"
+            [loading]="true"
+          />
+        }
+      } @else if (_hasError()) {
+        <app-place-state
+          imageSrc="images/error.webp"
+          [imageWidth]="730"
+          [imageHeight]="487"
+          title="Не удалось загрузить места"
+          description="Что-то пошло не так. Попробуйте загрузить данные ещё раз"
+          actionText="Попробовать снова"
+          actionIcon="images/icons/retry.svg"
+          (action)="_retry()"
         />
-      } @empty {
-        <div class="places__empty">
-          <img
-            class="places__empty-image"
-            src="images/empty-state.webp"
-            alt=""
-            width="544"
-            height="440"
-          >
-          <h2 class="places__empty-title">Ничего не найдено</h2>
-          <p class="places__empty-description">В этой категории пока нет уникальных мест</p>
-        </div>
+      } @else {
+        @for (place of filteredPlaces(); track place.id) {
+          <app-place-card
+            [place]="place"
+            [priority]="$index < 4"
+            (toggle)="openPlace($event)"
+            (favoriteToggled)="toggleFavorite($event)"
+          />
+        } @empty {
+          @if (selectedCategory() === null) {
+            <app-place-state
+              imageSrc="images/empty-all.webp"
+              [imageWidth]="630"
+              [imageHeight]="430"
+              title="Здесь пока ничего нет"
+              description="Мы добавим уникальные места позже"
+            />
+          } @else {
+            <app-place-state
+              imageSrc="images/empty-state.webp"
+              [imageWidth]="544"
+              [imageHeight]="440"
+              title="Ничего не найдено"
+              description="В этой категории пока нет уникальных мест"
+            />
+          }
+        }
       }
     </div>
   </div>

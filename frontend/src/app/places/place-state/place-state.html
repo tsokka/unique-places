@@ -1,0 +1,22 @@
+<div class="place-state" [attr.role]="loading() ? 'status' : null">
+  <div class="place-state__picture">
+    <img [src]="imageSrc()" [width]="imageWidth()" [height]="imageHeight()" alt="" class="place-state__image">
+    @if (loading()) {
+      <img src="images/icons/spinner.svg" alt="" width="66" height="69" class="place-state__spinner">
+    }
+  </div>
+
+  <div class="place-state__text">
+    <h2 class="place-state__title">{{ title() }}</h2>
+    <p class="place-state__description">{{ description() }}</p>
+  </div>
+
+  @if (actionText()) {
+    <button class="place-state__button" type="button" (click)="action.emit()">
+      @if (actionIcon()) {
+        <img [src]="actionIcon()" alt="" width="32" height="32">
+      }
+      {{ actionText() }}
+    </button>
+  }
+</div>

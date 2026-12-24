@@ -1,10 +1,12 @@
 .hero {
-  height: 450px;
+  max-width: 1920px;
+  height: clamp(215px, 14.93vw, 287px);
+  margin-inline: auto;
   padding-top: 60px;
-  background: linear-gradient(90deg, var(--color-page) 44%, transparent 80%), url("/images/hero.webp") center / cover no-repeat;
+  background: linear-gradient(90deg, var(--color-page) 37%, transparent 80%), url("/images/hero.webp") 103% 44% / max(75%, 600px) auto no-repeat;
+  mask: url("/images/hero-mask.svg") center / 100% 100% no-repeat;
 
   &__title {
-    max-width: 630px;
     font-family: "Playfair Display", serif;
     font-size: 45px;
     font-weight: 500;
@@ -16,7 +18,7 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    margin-top: 19px;
+    margin-top: 10px;
 
     &::before {
       content: "";
@@ -27,22 +29,15 @@
     }
   }
 
-  &__subtitle {
-    margin-top: 14px;
-    font-size: 25px;
-  }
-
-  &__stamp {
-    width: 168px;
-    height: auto;
-    margin-top: 25px;
+  .container {
+    max-width: none;
   }
 }
 
 .places {
   position: relative;
   isolation: isolate;
-  padding: 60px 0 100px;
+  padding: 70px 0 100px;
 
   &::before {
     content: "";
@@ -58,7 +53,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 16px;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
   }
 
   &__tab {
@@ -93,57 +88,22 @@
     gap: 25px 24px;
   }
 
-  &__empty {
+  &_state {
+    padding-top: 60px;
+
+    .places__tabs {
+      margin-bottom: 40px;
+    }
+  }
+
+  app-place-state {
     grid-column: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     margin-top: 60px;
-    text-align: center;
-  }
-
-  &__empty-image {
-    width: 544px;
-    height: 440px;
-    max-width: 100%;
-  }
-
-  &__empty-title {
-    margin-top: 32px;
-    font-size: 40px;
-    font-weight: 600;
-    color: var(--color-gray);
-  }
-
-  &__empty-description {
-    margin-top: 16px;
-    font-size: 25px;
-    font-weight: 300;
-    color: var(--color-dark-gray);
   }
 }
 
 @media (min-width: 1920px) {
-  .hero {
-    height: 600px;
-    padding-top: 135px;
-
-    &__title {
-      max-width: 850px;
-      font-size: 60px;
-    }
-
-    &__divider {
-      margin-top: 30px;
-    }
-
-    &__subtitle {
-      margin-top: 19px;
-    }
-
-    &__stamp {
-      width: 250px;
-      margin-top: 41px;
-    }
+  .hero__title {
+    font-size: 60px;
   }
 }

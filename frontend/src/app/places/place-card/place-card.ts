@@ -1,6 +1,6 @@
 import {NgOptimizedImage} from '@angular/common';
 import {Component, input, InputSignal, output, OutputEmitterRef} from '@angular/core';
-import {Place} from '../place';
+import {Place} from '../types';
 import {PlacePricePipe} from '../pipes/place-price-pipe';
 import {PlaceRatingPipe} from '../pipes/place-rating-pipe';
 import {PlaceCategoryPipe} from '../pipes/place-category-pipe';

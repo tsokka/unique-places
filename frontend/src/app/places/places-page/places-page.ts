@@ -1,89 +1,90 @@
-import {Component, computed, effect, signal, Signal, WritableSignal} from '@angular/core';
-import {Place, PlaceCategory} from '../place';
+import {Component, computed, DestroyRef, inject, OnInit, signal, Signal, WritableSignal} from '@angular/core';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {ActivatedRoute, ParamMap, Router} from '@angular/router';
+import {distinctUntilChanged, map, Observable, startWith, Subject, switchMap, tap} from 'rxjs';
+import {PlaceState} from '../place-state/place-state';
+import {PlaceSkeleton} from '../place-skeleton/place-skeleton';
+import {Place, PlaceCategory, PlaceListResponse} from '../types';
 import {PlaceCard} from '../place-card/place-card';
-import {PLACES} from '../mock-places';
 import {PlaceCategoryPipe} from '../pipes/place-category-pipe';
 import {PlaceDetails} from '../place-details/place-details';
+import {PlaceStore} from '../stores/place-store';
 
 @Component({
-  imports: [PlaceCard, PlaceCategoryPipe, PlaceDetails],
+  imports: [PlaceCard, PlaceCategoryPipe, PlaceDetails, PlaceState, PlaceSkeleton],
   selector: 'app-places-page',
   styleUrl: './places-page.scss',
   templateUrl: './places-page.html',
 })
-export class PlacesPage {
-  private readonly favoriteStorageKey: string = 'unique-places-favorites';
 
-  places: WritableSignal<Place[]> = signal<Place[]>(PLACES);
-  selectedCategory: WritableSignal<PlaceCategory | null> = signal<PlaceCategory | null>(null);
-  selectedPlaceId: WritableSignal<number | null> = signal<number | null>(null);
-  selectedPlace: Signal<Place | null> = computed(() => this.places().find(place =>
-    place.id === this.selectedPlaceId()) ?? null);
+export class PlacesPage implements OnInit {
+  private readonly _retry$: Subject<void> = new Subject<void>();
+  protected readonly _hasLoaded: WritableSignal<boolean> = signal(false);
+  protected readonly _skeletons: readonly number[] = [1, 2, 3, 4, 5, 6];
 
-  filteredPlaces: Signal<Place[]> = computed(() => {
-    const category = this.selectedCategory();
+  private readonly _placeStore: PlaceStore = inject(PlaceStore);
+  private readonly _route: ActivatedRoute = inject(ActivatedRoute);
+  private readonly _router: Router = inject(Router);
+  private readonly _destroyRef: DestroyRef = inject(DestroyRef);
+  private readonly _selectedPlaceId: WritableSignal<string | null> = signal(null);
 
-    return category === null
-      ? this.places()
-      : this.places().filter(place => place.category === category);
-  });
+  public readonly selectedCategory: WritableSignal<PlaceCategory | null> = signal(null);
+  public readonly filteredPlaces: Signal<Place[]> = this._placeStore.places;
+  public readonly selectedPlace: Signal<Place | null> = computed(() => this.filteredPlaces().find(place => place.id === this._selectedPlaceId()) ?? null);
 
-  favoritesCount: Signal<number> = computed(() =>
-    this.places().filter(place => place.isFavorite).length
-  );
+  protected readonly _isLoading: Signal<boolean> = this._placeStore.isLoading;
+  protected readonly _hasError: Signal<boolean> = this._placeStore.hasError;
 
-  constructor() {
-    const savedFavorites = localStorage.getItem(this.favoriteStorageKey);
+  public readonly categories: PlaceCategory[] = ['hotel', 'restaurant', 'entertainment', 'nature', 'culture', 'architecture', 'spa'];
 
-    if (savedFavorites) {
-      const favoriteIds: number[] = JSON.parse(savedFavorites);
+  public ngOnInit(): void {
+    this._placeStore.loadFavorites().pipe(takeUntilDestroyed(this._destroyRef)).subscribe();
 
-      this.places.update((places) =>
-        places.map((place) => ({
-          ...place,
-          isFavorite: favoriteIds.includes(place.id),
-        }))
-      );
-    }
+    this._route.queryParamMap.pipe(
+      map((params: ParamMap): PlaceCategory | null => {
+        const category = params.get('category');
+        return this._isCategory(category) ? category : null;
+      }),
+      distinctUntilChanged(),
+      switchMap((category: PlaceCategory | null): Observable<PlaceListResponse> => {
+        this.selectedCategory.set(category);
+        this.closePlace();
 
-    effect(() => {
-      const favoriteIds = this.places()
-        .filter((place) => place.isFavorite)
-        .map((place) => place.id);
+        return this._retry$.pipe(
+          startWith(undefined),
+          switchMap((): Observable<PlaceListResponse> => this._placeStore.loadPlaces(category)),
+          tap((): void => this._hasLoaded.set(true))
+        );
+      }),
+      takeUntilDestroyed(this._destroyRef)
+    ).subscribe();
+  }
 
-      localStorage.setItem(this.favoriteStorageKey, JSON.stringify(favoriteIds));
+  public selectCategory(category: PlaceCategory | null): void {
+    void this._router.navigate([], {
+      relativeTo: this._route,
+      queryParams: {category},
+      queryParamsHandling: 'merge'
     });
   }
 
-  categories: PlaceCategory[] = [
-    'hotel',
-    'restaurant',
-    'entertainment',
-    'nature',
-    'culture',
-    'architecture',
-    'spa',
-  ];
-
-  selectCategory(category: PlaceCategory | null): void {
-    this.selectedCategory.set(category);
+  public openPlace(place: Place): void {
+    this._selectedPlaceId.set(place.id);
   }
 
-  openPlace(place: Place): void {
-    this.selectedPlaceId.set(place.id);
+  public closePlace(): void {
+    this._selectedPlaceId.set(null);
   }
 
-  closePlace(): void {
-    this.selectedPlaceId.set(null);
+  public toggleFavorite(place: Place): void {
+    this._placeStore.toggleFavorite(place).pipe(takeUntilDestroyed(this._destroyRef)).subscribe();
   }
 
-  toggleFavorite(place: Place): void {
-    this.places.update((places) =>
-      places.map((item) =>
-        item.id === place.id
-          ? {...item, isFavorite: !item.isFavorite}
-          : item
-      )
-    );
+  private _isCategory(value: unknown): value is PlaceCategory {
+    return this.categories.some(category => category === value);
+  }
+
+  protected _retry(): void {
+    this._retry$.next();
   }
 }
