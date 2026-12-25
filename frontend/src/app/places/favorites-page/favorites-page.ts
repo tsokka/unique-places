@@ -4,7 +4,7 @@ import {Router} from '@angular/router';
 import {Observable, startWith, Subject, switchMap} from 'rxjs';
 import {PlaceCard} from '../place-card/place-card';
 import {PlaceDetails} from '../place-details/place-details';
-import {PlaceState} from '../place-state/place-state';
+import {PlaceState} from '../../shared/ui/place-state/place-state';
 import {PlaceSkeleton} from '../place-skeleton/place-skeleton';
 import {PlaceStore} from '../stores/place-store';
 import {Place, PlaceListResponse} from '../types';

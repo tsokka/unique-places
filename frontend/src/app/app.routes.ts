@@ -31,10 +31,10 @@ export const routes: Routes = [
         canActivate: [guestGuard],
         loadComponent: () => import('./auth/login-page/login-page').then(m => m.LoginPage),
       },
+      {
+        path: '**',
+        loadComponent: () => import('./shared/pages/not-found-page/not-found-page').then(m => m.NotFoundPage),
+      },
     ],
-  },
-  {
-    path: '**',
-    loadComponent: () => import('./shared/pages/not-found-page/not-found-page').then(m => m.NotFoundPage),
   },
 ];

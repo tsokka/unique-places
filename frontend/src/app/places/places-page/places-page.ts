@@ -2,7 +2,7 @@ import {Component, computed, DestroyRef, inject, OnInit, signal, Signal, Writabl
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, ParamMap, Router} from '@angular/router';
 import {distinctUntilChanged, map, Observable, startWith, Subject, switchMap, tap} from 'rxjs';
-import {PlaceState} from '../place-state/place-state';
+import {PlaceState} from '../../shared/ui/place-state/place-state';
 import {PlaceSkeleton} from '../place-skeleton/place-skeleton';
 import {Place, PlaceCategory, PlaceListResponse} from '../types';
 import {PlaceCard} from '../place-card/place-card';

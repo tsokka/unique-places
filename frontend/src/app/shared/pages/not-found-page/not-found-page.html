@@ -1,1 +1,15 @@
-<p>not-found-page works!</p>
+<section class="not-found">
+  <div class="container">
+    <app-place-state
+      imageSrc="images/404.webp"
+      [imageWidth]="730"
+      [imageHeight]="528"
+      [pageHeading]="true"
+      title="Упс! Кажется, такого места не существует"
+      description="Возможно, оно слишком уникальное даже для нас."
+      actionText="Вернуться к местам"
+      actionIcon="images/icons/back.svg"
+      (action)="_goToPlaces()"
+    />
+  </div>
+</section>

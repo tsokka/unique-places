@@ -14,5 +14,6 @@ export class PlaceState {
   public readonly loading: InputSignal<boolean> = input(false);
   public readonly actionText: InputSignal<string | null> = input<string | null>(null);
   public readonly actionIcon: InputSignal<string | null> = input<string | null>(null);
+  public readonly pageHeading: InputSignal<boolean> = input(false);
   public readonly action: OutputEmitterRef<void> = output<void>();
 }
