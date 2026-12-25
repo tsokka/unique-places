@@ -1,1 +1,75 @@
-<p>favorites-page works!</p>
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">Избранные места</h1>
+    <div class="hero__divider">
+      <img src="images/icons/star.svg" alt="" width="24" height="24">
+    </div>
+    <p class="hero__subtitle">
+      Места, которые вы хотите сохранить<br>
+      и однажды посетить
+    </p>
+  </div>
+</section>
+
+<section class="favorites"
+         [class.favorites_state]="_isLoading() ? !_hasLoaded() : _hasError() || !_favorites().length"
+         [class.favorites_skeleton]="_isLoading() && _hasLoaded()">
+  <div class="container">
+    <div class="favorites__list" [attr.aria-busy]="_isLoading()">
+      @if (_isLoading()) {
+        @if (_hasLoaded()) {
+          @for (skeleton of _skeletons; track skeleton) {
+            <app-place-skeleton/>
+          }
+        } @else {
+          <app-place-state
+            imageSrc="images/loading.webp"
+            [imageWidth]="630"
+            [imageHeight]="420"
+            title="Загружаем места..."
+            description="Это займет всего несколько секунд"
+            [loading]="true"
+          />
+        }
+      } @else if (_hasError()) {
+        <app-place-state
+          imageSrc="images/error.webp"
+          [imageWidth]="730"
+          [imageHeight]="487"
+          title="Не удалось загрузить места"
+          description="Что-то пошло не так. Попробуйте загрузить данные ещё раз"
+          actionText="Попробовать снова"
+          actionIcon="images/icons/retry.svg"
+          (action)="_retry()"
+        />
+      } @else {
+        @for (place of _favorites(); track place.id) {
+          <app-place-card
+            [place]="place"
+            [priority]="$index < 4"
+            (toggle)="_openPlace($event)"
+            (favoriteToggled)="_toggleFavorite($event)"
+          />
+        } @empty {
+          <app-place-state
+            imageSrc="images/empty-favorites.webp"
+            [imageWidth]="596"
+            [imageHeight]="412"
+            title="В избранном пока ничего нет"
+            description="Сохраняйте интересные места, чтобы не потерять их"
+            actionText="Найти интересные места"
+            (action)="_goToPlaces()"
+          />
+        }
+      }
+    </div>
+  </div>
+</section>
+
+@if (_selectedPlace(); as place) {
+  <app-place-details
+    [place]="place"
+    (close)="_closePlace()"
+    (favoriteToggled)="_toggleFavorite($event)"
+  />
+}

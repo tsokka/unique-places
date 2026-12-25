@@ -11,6 +11,13 @@
       </nav>
 
       <div class="header__actions">
+        <a class="header__favorites" routerLink="/favorites" [attr.aria-label]="'Избранное: ' + _favoritesCount()">
+          <span class="header__favorites-icon" aria-hidden="true"></span>
+          @if (_favoritesCount() > 0) {
+            <span class="header__favorites-count" aria-hidden="true">{{ _favoritesCount() }}</span>
+          }
+        </a>
+
         <button class="header__logout" type="button" [disabled]="_isLoggingOut()" (click)="_logout()">
           <span class="header__logout-icon" aria-hidden="true"></span>
           Выйти
