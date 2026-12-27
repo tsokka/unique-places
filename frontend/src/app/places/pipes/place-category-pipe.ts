@@ -5,7 +5,7 @@ import {PlaceCategory} from '../types';
   name: 'placeCategory',
 })
 export class PlaceCategoryPipe implements PipeTransform {
-  transform(category: PlaceCategory, forTab = false): string {
+  public transform(category: PlaceCategory, forTab: boolean = false): string {
     switch (category) {
       case 'hotel':
         return forTab ? 'Отели' : 'Отель';

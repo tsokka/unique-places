@@ -3,39 +3,39 @@ import {Directive, ElementRef, inject, input, InputSignal, OnDestroy, Renderer2}
 @Directive({
   selector: '[appTooltip]',
   host: {
-    '(mouseenter)': 'show()',
-    '(mouseleave)': 'hide()',
-    '(click)': 'hide()',
+    '(mouseenter)': '_show()',
+    '(mouseleave)': '_hide()',
+    '(click)': '_hide()',
   },
 })
 export class TooltipDirective implements OnDestroy {
-  private element: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
-  private renderer: Renderer2 = inject(Renderer2);
-  private tooltip: HTMLElement | null = null;
+  private readonly _element: ElementRef<HTMLElement> = inject(ElementRef<HTMLElement>);
+  private readonly _renderer: Renderer2 = inject(Renderer2);
+  private _tooltip: HTMLElement | null = null;
 
-  tooltipText: InputSignal<string> = input('', {alias: 'appTooltip'});
+  public readonly tooltipText: InputSignal<string> = input('', {alias: 'appTooltip'});
 
-  show(): void {
+  protected _show(): void {
     if (!this.tooltipText()) return;
 
-    this.tooltip = this.renderer.createElement('span');
-    this.renderer.appendChild(this.tooltip, this.renderer.createText(this.tooltipText()));
-    this.renderer.addClass(this.tooltip, 'tooltip');
-    this.renderer.appendChild(document.body, this.tooltip);
+    this._tooltip = this._renderer.createElement('span');
+    this._renderer.appendChild(this._tooltip, this._renderer.createText(this.tooltipText()));
+    this._renderer.addClass(this._tooltip, 'tooltip');
+    this._renderer.appendChild(document.body, this._tooltip);
 
-    const rect = this.element.nativeElement.getBoundingClientRect();
-    this.renderer.setStyle(this.tooltip, 'top', `${rect.bottom + 17}px`);
-    this.renderer.setStyle(this.tooltip, 'left', `${rect.left + rect.width / 2 - 153}px`);
+    const rect: DOMRect = this._element.nativeElement.getBoundingClientRect();
+    this._renderer.setStyle(this._tooltip, 'top', `${rect.bottom + 17}px`);
+    this._renderer.setStyle(this._tooltip, 'left', `${rect.left + rect.width / 2 - 153}px`);
   }
 
-  hide(): void {
-    if (this.tooltip) {
-      this.renderer.removeChild(document.body, this.tooltip);
-      this.tooltip = null;
+  protected _hide(): void {
+    if (this._tooltip) {
+      this._renderer.removeChild(document.body, this._tooltip);
+      this._tooltip = null;
     }
   }
 
-  ngOnDestroy(): void {
-    this.hide();
+  public ngOnDestroy(): void {
+    this._hide();
   }
 }

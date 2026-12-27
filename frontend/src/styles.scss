@@ -36,6 +36,7 @@
   --color-disabled: #eeeeee;
   --color-button-disabled: #dbd5ce;
   --color-button-progress: #bca485;
+  --color-tag-text: #434241;
 }
 
 *,
@@ -77,6 +78,24 @@ button {
   padding-inline: 120px;
 }
 
+@media (max-width: 1200px) {
+  .container {
+    padding-inline: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
 body:has(app-place-details) {
   overflow: hidden;
 }
@@ -90,7 +109,6 @@ body:has(app-place-details) {
   border-radius: 4px;
   background-color: var(--color-gray);
   color: var(--color-white);
-  font-size: 14px;
   white-space: nowrap;
   pointer-events: none;
 

@@ -1,0 +1,243 @@
+@mixin page-pattern($inset: 0, $position: top center) {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $inset;
+    z-index: -1;
+    background-image: url("/images/pattern.webp");
+    background-position: $position;
+    background-size: min(100%, 1920px) auto;
+    background-repeat: repeat-y;
+    opacity: 0.3;
+  }
+}
+
+@mixin page-title {
+  font-family: "Playfair Display", serif;
+  font-size: 45px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--color-gray);
+}
+
+@mixin page-divider {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  &::before {
+    content: "";
+    width: 221px;
+    height: 2px;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--color-gold) 62%, transparent);
+  }
+}
+
+@mixin hero {
+  max-width: 1920px;
+  margin-inline: auto;
+  padding-top: 60px;
+  mask: url("/images/hero-mask.svg") center / 100% 100% no-repeat;
+
+  &__title {
+    @include page-title;
+  }
+
+  &__divider {
+    margin-top: 10px;
+    @include page-divider;
+  }
+
+  .container {
+    max-width: none;
+  }
+
+  @media (min-width: 1920px) {
+    &__title {
+      font-size: 60px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding-top: 40px;
+
+    &__title {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    height: auto;
+    padding: 32px 0 0;
+    background: none;
+    mask: none;
+
+    &__title {
+      font-size: 28px;
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      height: 140px;
+      margin-top: 24px;
+      background: linear-gradient(180deg, var(--color-page), transparent 40%), var(--hero-image) center / cover no-repeat;
+      mask: url("/images/hero-mask.svg") center / 100% 100% no-repeat;
+    }
+  }
+
+  @media (min-width: 481px) and (max-width: 768px) {
+    &__divider::before {
+      width: min(221px, calc(37vw - 55px));
+    }
+  }
+}
+
+@mixin places-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 25px 24px;
+
+  & > app-place-state {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    & > app-place-card,
+    & > app-place-skeleton {
+      width: 100%;
+      max-width: 480px;
+      justify-self: center;
+    }
+  }
+}
+
+@mixin place-preview {
+  height: 542px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background-color: var(--color-white);
+}
+
+@mixin place-content {
+  &__picture {
+    position: relative;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 7.5px 15px;
+    border-radius: 1000px;
+    background-color: var(--color-tab-active);
+  }
+
+  &__favorite {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--color-brown) 30%, transparent);
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--color-brown);
+    }
+  }
+
+  &__image {
+    object-fit: cover;
+  }
+
+  &__title {
+    font-weight: 700;
+    color: var(--color-gray);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__category {
+    font-weight: 600;
+    color: var(--color-light-brown);
+  }
+
+  &__location {
+    color: var(--color-light-gray-2);
+  }
+
+  &__stats,
+  &__rating {
+    display: flex;
+    align-items: center;
+  }
+
+  &__price {
+    margin-left: auto;
+    font-weight: 600;
+    color: var(--color-light-brown);
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  &__tag {
+    padding: 5px 10px;
+    border-radius: 1000px;
+    background-color: var(--color-light-gray-1);
+    color: var(--color-tag-text);
+  }
+
+  &__rating {
+    gap: 10px;
+  }
+}
+
+@mixin primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 51px;
+  border-radius: 8px;
+  background-color: var(--color-brown);
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}

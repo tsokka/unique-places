@@ -1,26 +1,26 @@
-import {Component, input, InputSignal, output, OutputEmitterRef} from '@angular/core';
+import {Component, input, InputSignal, output, OutputEmitterRef, computed, Signal} from '@angular/core';
 import {Place} from '../types';
-import {PlaceCategoryPipe} from '../pipes/place-category-pipe';
-import {PlacePricePipe} from '../pipes/place-price-pipe';
-import {PlaceRatingPipe} from '../pipes/place-rating-pipe';
+import {PlaceCategoryPipe, PlacePricePipe, PlaceRatingPipe} from '../pipes';
 
 @Component({
   imports: [PlaceCategoryPipe, PlacePricePipe, PlaceRatingPipe],
-  host: {'(document:keydown.escape)': 'close()'},
+  host: {'(document:keydown.escape)': '_close()'},
   selector: 'app-place-details',
   styleUrl: './place-details.scss',
   templateUrl: './place-details.html',
 })
 export class PlaceDetails {
-  place: InputSignal<Place> = input.required<Place>();
-  closed: OutputEmitterRef<void> = output<void>({alias: 'close'});
-  favoriteToggled: OutputEmitterRef<Place> = output<Place>();
+  public readonly place: InputSignal<Place> = input.required<Place>();
+  public readonly closed: OutputEmitterRef<void> = output<void>({alias: 'close'});
+  public readonly favoriteToggled: OutputEmitterRef<Place> = output<Place>();
 
-  close(): void {
+  protected readonly _paragraphs: Signal<string[]> = computed(() => this.place().description.split('\n\n'));
+
+  protected _close(): void {
     this.closed.emit();
   }
 
-  toggleFavorite(): void {
+  protected _toggleFavorite(): void {
     this.favoriteToggled.emit(this.place());
   }
 }

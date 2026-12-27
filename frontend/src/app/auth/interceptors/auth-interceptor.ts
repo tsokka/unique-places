@@ -36,7 +36,16 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         }),
         switchMap((newAccessToken: string) => next(req.clone({
           setHeaders: {Authorization: `Bearer ${newAccessToken}`},
-        }))),
+        })).pipe(
+          catchError((retryError: HttpErrorResponse) => {
+            if (retryError.status === 401) {
+              authStore.clearSession();
+              void router.navigate(['/login']);
+            }
+
+            return throwError(() => retryError);
+          }),
+        )),
       );
     }),
   );

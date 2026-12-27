@@ -1,52 +1,18 @@
+@use "../../../styles/mixins";
+
 .hero {
-  max-width: 1920px;
+  position: relative;
+  z-index: 1;
+  --hero-image: url("/images/hero.webp");
+
   height: clamp(215px, 14.93vw, 287px);
-  margin-inline: auto;
-  padding-top: 60px;
-  background: linear-gradient(90deg, var(--color-page) 37%, transparent 80%), url("/images/hero.webp") 103% 44% / max(75%, 600px) auto no-repeat;
-  mask: url("/images/hero-mask.svg") center / 100% 100% no-repeat;
-
-  &__title {
-    font-family: "Playfair Display", serif;
-    font-size: 45px;
-    font-weight: 500;
-    line-height: 1.1;
-    color: var(--color-gray);
-  }
-
-  &__divider {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 10px;
-
-    &::before {
-      content: "";
-      width: 221px;
-      height: 2px;
-      border-radius: 100px;
-      background: linear-gradient(90deg, var(--color-gold) 62%, transparent);
-    }
-  }
-
-  .container {
-    max-width: none;
-  }
+  background: linear-gradient(90deg, var(--color-page) 37%, transparent 80%), var(--hero-image) 103% 44% / max(75%, 600px) auto no-repeat;
+  @include mixins.hero;
 }
 
 .places {
-  position: relative;
-  isolation: isolate;
   padding: 70px 0 100px;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: url("/images/pattern.webp") top center / 100% auto repeat-y;
-    opacity: 0.3;
-  }
+  @include mixins.page-pattern(calc(167px - clamp(215px, 14.93vw, 287px)) 0 0);
 
   &__tabs {
     display: flex;
@@ -64,7 +30,6 @@
     background-color: var(--color-page);
     color: var(--color-dark-gray);
     font-size: 18px;
-    font-weight: 400;
     white-space: nowrap;
     transition: color 0.2s, border-color 0.2s, background-color 0.2s;
 
@@ -82,10 +47,7 @@
   }
 
   &__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 25px 24px;
+    @include mixins.places-grid;
   }
 
   &_state {
@@ -97,13 +59,38 @@
   }
 
   app-place-state {
-    grid-column: 1 / -1;
     margin-top: 60px;
   }
 }
 
-@media (min-width: 1920px) {
-  .hero__title {
-    font-size: 60px;
+@media (max-width: 768px) {
+  .places {
+    padding: 40px 0 60px;
+
+    &::before {
+      inset: 0;
+    }
+
+    &__tabs {
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    &__tab {
+      padding-inline: 12px;
+      font-size: 16px;
+    }
+
+    &_state {
+      padding-top: 40px;
+
+      .places__tabs {
+        margin-bottom: 24px;
+      }
+    }
+
+    app-place-state {
+      margin-top: 24px;
+    }
   }
 }

@@ -12,7 +12,3 @@ export type LoginResponse = RefreshResponse & {
 export type LogoutResponse = {
   ok: boolean;
 };
-
-export type UserResponse = {
-  user: User;
-};

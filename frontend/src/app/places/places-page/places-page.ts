@@ -6,7 +6,7 @@ import {PlaceState} from '../../shared/ui/place-state/place-state';
 import {PlaceSkeleton} from '../place-skeleton/place-skeleton';
 import {Place, PlaceCategory, PlaceListResponse} from '../types';
 import {PlaceCard} from '../place-card/place-card';
-import {PlaceCategoryPipe} from '../pipes/place-category-pipe';
+import {PlaceCategoryPipe} from '../pipes';
 import {PlaceDetails} from '../place-details/place-details';
 import {PlaceStore} from '../stores/place-store';
 
@@ -28,14 +28,14 @@ export class PlacesPage implements OnInit {
   private readonly _destroyRef: DestroyRef = inject(DestroyRef);
   private readonly _selectedPlaceId: WritableSignal<string | null> = signal(null);
 
-  public readonly selectedCategory: WritableSignal<PlaceCategory | null> = signal(null);
-  public readonly filteredPlaces: Signal<Place[]> = this._placeStore.places;
-  public readonly selectedPlace: Signal<Place | null> = computed(() => this.filteredPlaces().find(place => place.id === this._selectedPlaceId()) ?? null);
+  protected readonly _selectedCategory: WritableSignal<PlaceCategory | null> = signal(null);
+  protected readonly _filteredPlaces: Signal<Place[]> = this._placeStore.places;
+  protected readonly _selectedPlace: Signal<Place | null> = computed(() => this._filteredPlaces().find(place => place.id === this._selectedPlaceId()) ?? null);
 
   protected readonly _isLoading: Signal<boolean> = this._placeStore.isLoading;
   protected readonly _hasError: Signal<boolean> = this._placeStore.hasError;
 
-  public readonly categories: PlaceCategory[] = ['hotel', 'restaurant', 'entertainment', 'nature', 'culture', 'architecture', 'spa'];
+  protected readonly _categories: PlaceCategory[] = ['hotel', 'restaurant', 'entertainment', 'nature', 'culture', 'architecture', 'spa'];
 
   public ngOnInit(): void {
     this._placeStore.loadFavorites().pipe(takeUntilDestroyed(this._destroyRef)).subscribe();
@@ -47,8 +47,8 @@ export class PlacesPage implements OnInit {
       }),
       distinctUntilChanged(),
       switchMap((category: PlaceCategory | null): Observable<PlaceListResponse> => {
-        this.selectedCategory.set(category);
-        this.closePlace();
+        this._selectedCategory.set(category);
+        this._closePlace();
 
         return this._retry$.pipe(
           startWith(undefined),
@@ -60,7 +60,7 @@ export class PlacesPage implements OnInit {
     ).subscribe();
   }
 
-  public selectCategory(category: PlaceCategory | null): void {
+  protected _selectCategory(category: PlaceCategory | null): void {
     void this._router.navigate([], {
       relativeTo: this._route,
       queryParams: {category},
@@ -68,20 +68,20 @@ export class PlacesPage implements OnInit {
     });
   }
 
-  public openPlace(place: Place): void {
+  protected _openPlace(place: Place): void {
     this._selectedPlaceId.set(place.id);
   }
 
-  public closePlace(): void {
+  protected _closePlace(): void {
     this._selectedPlaceId.set(null);
   }
 
-  public toggleFavorite(place: Place): void {
+  protected _toggleFavorite(place: Place): void {
     this._placeStore.toggleFavorite(place).pipe(takeUntilDestroyed(this._destroyRef)).subscribe();
   }
 
   private _isCategory(value: unknown): value is PlaceCategory {
-    return this.categories.some(category => category === value);
+    return this._categories.some(category => category === value);
   }
 
   protected _retry(): void {

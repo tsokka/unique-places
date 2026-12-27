@@ -20,6 +20,7 @@ main {
     align-items: center;
     height: 100%;
     position: relative;
+    max-width: 1920px;
   }
 
   &__logo {
@@ -38,14 +39,9 @@ main {
   &__link {
     position: relative;
     font-size: 16px;
-    font-weight: 400;
     color: var(--color-gray);
     text-align: center;
     transition: color 0.2s;
-
-    &:hover {
-      color: var(--color-light-brown);
-    }
 
     &_active {
       color: var(--color-brown);
@@ -60,6 +56,10 @@ main {
         height: 1px;
         background-color: currentColor;
       }
+    }
+
+    &:hover:not(.header__link_active) {
+      color: var(--color-light-brown);
     }
   }
 
@@ -142,6 +142,7 @@ main {
     align-items: flex-start;
     padding-top: 30px;
     padding-bottom: 30px;
+    max-width: 1920px;
   }
 
   &__about {
@@ -167,6 +168,53 @@ main {
 
     &:hover {
       color: var(--color-brown);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    height: auto;
+
+    &__container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px 12px;
+      padding-block: 12px;
+    }
+
+    &__nav {
+      position: static;
+      transform: none;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: center;
+    }
+
+    &__actions {
+      grid-column: 2;
+      grid-row: 1;
+      gap: 12px;
+      margin-left: 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header__logo img {
+    width: 140px;
+    height: auto;
+  }
+
+  .footer {
+    &__container {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__links {
+      align-items: flex-start;
+      gap: 12px;
     }
   }
 }

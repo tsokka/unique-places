@@ -1,3 +1,5 @@
+@use "../../../styles/mixins";
+
 :host {
   display: flex;
   flex-direction: column;
@@ -5,56 +7,35 @@
 }
 
 .login {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 688fr) minmax(0, 752fr);
   max-width: 1440px;
   margin-inline: auto;
   flex: 1 0 auto;
   width: 100%;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: url("/images/pattern.webp") center -230px / 100% auto repeat-y;
-    opacity: 0.3;
-  }
+  @include mixins.page-pattern(0, center -230px);
 
   &__content {
     align-self: start;
     max-width: 471px;
     min-width: 0;
-    margin: auto 97px auto 120px;
-    padding-block: 40px;
+    margin: 0 97px 0 120px;
+    padding-block: max(40px, calc((100vh - 632px) / 2)) 40px;
   }
 
   &__title {
-    font-family: "Playfair Display", serif;
-    font-size: 45px;
-    font-weight: 500;
-    line-height: 1.1;
-    color: var(--color-gray);
+    @include mixins.page-title;
   }
 
   &__divider {
-    display: flex;
-    align-items: center;
-    gap: 7px;
     width: 252px;
     max-width: 100%;
     height: 24px;
     margin-top: 19px;
+    @include mixins.page-divider;
 
     &::before {
-      content: "";
-      width: 221px;
       min-width: 0;
-      height: 2px;
-      border-radius: 100px;
-      background: linear-gradient(90deg, var(--color-gold) 62%, transparent);
     }
 
     img {
@@ -97,14 +78,10 @@
     font-weight: 300;
   }
 
-  &__input,
-  &__button {
+  &__input {
     width: 100%;
     height: 51px;
     border-radius: 8px;
-  }
-
-  &__input {
     --input-bg: var(--color-white);
     padding: 0 var(--password-padding, 15px) 0 15px;
     border: 1px solid var(--color-light-gray-2);
@@ -132,6 +109,7 @@
     &_invalid {
       --input-bg: var(--color-error-bg);
       border-color: var(--color-error);
+      --placeholder: transparent;
     }
 
     &:disabled {
@@ -142,6 +120,10 @@
 
     &:autofill {
       box-shadow: inset 0 0 0 1000px var(--input-bg);
+    }
+
+    &[type="text"]:not(:disabled) {
+      color: var(--color-gray);
     }
   }
 
@@ -186,7 +168,6 @@
   &__error {
     display: flex;
     flex-direction: column;
-    font-size: 14px;
     color: var(--color-error);
 
     &_common {
@@ -195,15 +176,8 @@
   }
 
   &__button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    background-color: var(--color-brown);
-    color: var(--color-white);
-    font-size: 20px;
-    font-weight: 600;
-    transition: background-color 0.2s;
+    width: 100%;
+    @include mixins.primary-button;
 
     &:hover:not(:disabled) {
       background-color: var(--color-light-brown);
@@ -239,13 +213,21 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .login__content {
+    margin-inline: 40px;
+  }
+}
+
 @media (max-width: 900px) {
   .login {
     grid-template-columns: minmax(0, 1fr);
+    padding-inline: 24px;
 
     &__content {
-      padding: 60px 24px;
-      margin: 0;
+      width: 100%;
+      padding-block: 40px;
+      margin: auto;
     }
 
     &__visual {
@@ -256,6 +238,8 @@
 
 @media (max-width: 480px) {
   .login {
+    padding-inline: 16px;
+
     &__title {
       font-size: 32px;
     }

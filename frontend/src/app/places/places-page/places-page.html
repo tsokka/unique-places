@@ -7,25 +7,25 @@
   </div>
 </section>
 
-<section class="places" [class.places_state]="_isLoading() || _hasError() || !filteredPlaces().length">
+<section class="places" [class.places_state]="_isLoading() || _hasError() || !_filteredPlaces().length">
   <div class="container">
     <div class="places__tabs" role="group" aria-label="Категории мест">
       <button
         class="places__tab"
         type="button"
-        [class.places__tab_active]="selectedCategory() === null"
-        [attr.aria-pressed]="selectedCategory() === null"
-        (click)="selectCategory(null)"
+        [class.places__tab_active]="_selectedCategory() === null"
+        [attr.aria-pressed]="_selectedCategory() === null"
+        (click)="_selectCategory(null)"
       >
         Все
       </button>
-      @for (category of categories; track category) {
+      @for (category of _categories; track category) {
         <button
           class="places__tab"
           type="button"
-          [class.places__tab_active]="selectedCategory() === category"
-          [attr.aria-pressed]="selectedCategory() === category"
-          (click)="selectCategory(category)"
+          [class.places__tab_active]="_selectedCategory() === category"
+          [attr.aria-pressed]="_selectedCategory() === category"
+          (click)="_selectCategory(category)"
         >
           {{ category | placeCategory: true }}
         </button>
@@ -59,15 +59,15 @@
           (action)="_retry()"
         />
       } @else {
-        @for (place of filteredPlaces(); track place.id) {
+        @for (place of _filteredPlaces(); track place.id) {
           <app-place-card
             [place]="place"
             [priority]="$index < 4"
-            (toggle)="openPlace($event)"
-            (favoriteToggled)="toggleFavorite($event)"
+            (toggle)="_openPlace($event)"
+            (favoriteToggled)="_toggleFavorite($event)"
           />
         } @empty {
-          @if (selectedCategory() === null) {
+          @if (_selectedCategory() === null) {
             <app-place-state
               imageSrc="images/empty-all.webp"
               [imageWidth]="630"
@@ -90,6 +90,6 @@
   </div>
 </section>
 
-@if (selectedPlace(); as place) {
-  <app-place-details [place]="place" (close)="closePlace()" (favoriteToggled)="toggleFavorite($event)"/>
+@if (_selectedPlace(); as place) {
+  <app-place-details [place]="place" (close)="_closePlace()" (favoriteToggled)="_toggleFavorite($event)"/>
 }

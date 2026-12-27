@@ -1,40 +1,13 @@
+@use "../../../styles/mixins";
+
 .hero {
+  --hero-image: url("/images/favorites.webp");
+
   position: relative;
   z-index: 1;
-  max-width: 1920px;
   height: 273px;
-  margin-inline: auto;
-  padding-top: 60px;
-  background: linear-gradient(90deg, var(--color-page) 37%, transparent 80%),
-  url("/images/favorites.webp") right 63.32% / max(116.11%, 900px) auto no-repeat;
-  mask: url("/images/hero-mask.svg") center / 100% 100% no-repeat;
-
-  .container {
-    max-width: none;
-  }
-
-  &__title {
-    font-family: "Playfair Display", serif;
-    font-size: 45px;
-    font-weight: 500;
-    line-height: 1.1;
-    color: var(--color-gray);
-  }
-
-  &__divider {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 10px;
-
-    &::before {
-      content: "";
-      width: 221px;
-      height: 2px;
-      border-radius: 100px;
-      background: linear-gradient(90deg, var(--color-gold) 62%, transparent);
-    }
-  }
+  background: linear-gradient(90deg, var(--color-page) 37%, transparent 80%), var(--hero-image) right 63.32% / max(116.11%, 900px) auto no-repeat;
+  @include mixins.hero;
 
   &__subtitle {
     margin-top: 14px;
@@ -45,24 +18,11 @@
 }
 
 .favorites {
-  position: relative;
-  isolation: isolate;
   padding: 60px 0;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: -55px 0 0;
-    z-index: -1;
-    background: url("/images/pattern.webp") top center / 100% auto repeat-y;
-    opacity: 0.3;
-  }
+  @include mixins.page-pattern(-55px 0 0);
 
   &__list {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 25px 24px;
+    @include mixins.places-grid;
   }
 
   &_state {
@@ -72,10 +32,6 @@
   &_skeleton {
     padding: 92px 0 28px;
   }
-
-  app-place-state {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (min-width: 1920px) {
@@ -83,19 +39,13 @@
     height: 287px;
     background-position: center, right 58.3%;
 
-    &__title {
-      font-size: 60px;
-    }
-
     &__subtitle {
       margin-top: 10px;
     }
   }
-}
 
-@media (max-width: 1024px) {
-  .favorites__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .favorites::before {
+    inset: -69px 0 0;
   }
 }
 
@@ -103,23 +53,30 @@
   .hero {
     height: auto;
     min-height: 273px;
-    padding: 40px 0 60px;
-
-    &__title {
-      font-size: 32px;
-    }
+    padding-bottom: 60px;
 
     &__subtitle {
       font-size: 20px;
     }
   }
 
-  .hero .container,
-  .favorites .container {
-    padding-inline: 24px;
+  .favorites {
+    padding: 40px 0 60px;
   }
+}
 
-  .favorites__list {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 480px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 0;
+
+    &__subtitle {
+      margin-top: 12px;
+      font-size: 18px;
+
+      br {
+        display: none;
+      }
+    }
   }
 }

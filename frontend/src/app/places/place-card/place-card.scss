@@ -1,75 +1,33 @@
+@use "../../../styles/mixins";
+
 .place-card {
   display: flex;
   flex-direction: column;
-  height: 542px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  background-color: var(--color-white);
   transition: box-shadow 0.2s;
+  @include mixins.place-preview;
+  @include mixins.place-content;
 
   &:hover {
     box-shadow: 0 0 20px rgb(0 0 0 / 20%);
   }
 
   &__picture {
-    position: relative;
     flex-shrink: 0;
     height: 212px;
   }
 
   &__badge {
-    position: absolute;
-    top: 16px;
-    left: 16px;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    height: 32px;
-    padding: 7.5px 15px;
-    border-radius: 1000px;
-    background-color: var(--color-tab-active);
-    color: var(--color-dark-gray);
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  &__favorite {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: color-mix(in srgb, var(--color-brown) 30%, transparent);
-    transition: background-color 0.2s;
-
-    &:hover {
-      background-color: var(--color-brown);
-    }
-  }
-
-  &__image {
-    object-fit: cover;
   }
 
   &__body {
-    display: flex;
-    flex-direction: column;
     flex-grow: 1;
-    gap: 16px;
     min-height: 0;
     padding: 24px 16px;
   }
 
   &__title {
     font-size: 18px;
-    font-weight: 700;
-    color: var(--color-gray);
   }
 
   &__info {
@@ -78,52 +36,6 @@
     flex-grow: 1;
     gap: 12px;
     min-height: 0;
-  }
-
-  &__meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  &__category {
-    font-weight: 600;
-    color: var(--color-light-brown);
-  }
-
-  &__location {
-    color: var(--color-light-gray-2);
-  }
-
-  &__stats {
-    display: flex;
-    align-items: center;
-  }
-
-  &__rating {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  &__price {
-    margin-left: auto;
-    font-weight: 600;
-    color: var(--color-light-brown);
-  }
-
-  &__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-  }
-
-  &__tag {
-    padding: 5px 10px;
-    border-radius: 100px;
-    color: var(--color-gray);
-    background-color: var(--color-light-gray-1);
   }
 
   &__description {
@@ -153,6 +65,10 @@
 
     &:hover {
       color: var(--color-brown-hover);
+    }
+
+    &:active {
+      color: var(--color-brown);
     }
   }
 }
